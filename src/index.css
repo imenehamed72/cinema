@@ -1,0 +1,303 @@
+/* === Variables & base === */
+:root {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface-hover: #273549;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --primary: #38bdf8;
+  --primary-hover: #0ea5e9;
+  --danger: #ef4444;
+  --danger-hover: #dc2626;
+  --border: rgba(148, 163, 184, 0.18);
+  --radius: 12px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* === Header & Navbar === */
+header {
+  background-color: rgba(15, 23, 42, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+header > div,
+header nav,
+.header-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0.9rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+header a[href="/"] {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--primary);
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+nav a {
+  padding: 0.45rem 0.9rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--muted);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+nav a:hover,
+nav a.active {
+  background-color: var(--surface);
+  color: var(--text);
+}
+
+/* === Grille & cartes de films === */
+.films-grid,
+.liste-films {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.film-card,
+.card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.85rem;
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.film-card:hover,
+.card:hover {
+  transform: translateY(-4px);
+  border-color: var(--primary);
+  background-color: var(--surface-hover);
+}
+
+.film-card img,
+.details-affiche img {
+  width: 100%;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.film-card img {
+  aspect-ratio: 2 / 3;
+}
+
+/* === Page détails d'un film === */
+.film-details,
+.details-container {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2rem;
+  display: grid;
+  grid-template-columns: minmax(220px, 300px) 1fr;
+  gap: 2rem;
+  align-items: start;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+.details-infos {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.details-infos h1,
+.film-details h1 {
+  font-size: clamp(1.75rem, 3vw, 2.4rem);
+  line-height: 1.2;
+  margin-bottom: 0.35rem;
+}
+
+.details-infos p {
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.details-infos strong {
+  color: var(--text);
+}
+
+/* Zone des boutons Modifier / Supprimer */
+.details-actions,
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  flex-wrap: wrap;
+}
+
+/* === Boutons & liens d'action === */
+button,
+.btn,
+.btn-modifier,
+.btn-supprimer {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.6rem 1.15rem;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+button:active,
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary,
+.btn-modifier,
+button[type="submit"] {
+  background-color: var(--primary);
+  color: #082f49;
+}
+
+.btn-primary:hover,
+.btn-modifier:hover,
+button[type="submit"]:hover {
+  background-color: var(--primary-hover);
+}
+
+.btn-danger,
+.btn-supprimer {
+  background-color: var(--danger);
+  color: #ffffff;
+}
+
+.btn-danger:hover,
+.btn-supprimer:hover {
+  background-color: var(--danger-hover);
+}
+
+/* === Formulaires === */
+form {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  max-width: 600px;
+  margin: 1rem auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background-color: var(--bg);
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid var(--primary);
+  border-color: transparent;
+}
+
+/* === Messages d'état & Footer === */
+.erreur,
+.error {
+  background-color: rgba(239, 68, 68, 0.14);
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  color: #fca5a5;
+  padding: 0.9rem 1.1rem;
+  border-radius: 10px;
+  margin: 1rem 0;
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 1.25rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+  background-color: rgba(15, 23, 42, 0.7);
+}
+
+/* === Responsive mobile === */
+@media (max-width: 720px) {
+  .film-details,
+  .details-container {
+    grid-template-columns: 1fr;
+    padding: 1.25rem;
+  }
+}
